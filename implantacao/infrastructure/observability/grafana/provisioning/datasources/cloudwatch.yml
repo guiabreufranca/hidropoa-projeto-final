@@ -1,0 +1,13 @@
+apiVersion: 1
+
+datasources:
+  - name: HidroPOA - AWS CloudWatch
+    uid: hidropoa-cloudwatch
+    type: cloudwatch
+    access: proxy
+    isDefault: false
+    editable: false
+
+    jsonData:
+      authType: default
+      defaultRegion: us-east-1

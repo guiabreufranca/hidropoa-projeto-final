@@ -1,0 +1,13 @@
+apiVersion: 1
+
+providers:
+  - name: HidroPOA Dashboards
+    orgId: 1
+    folder: HidroPOA
+    folderUid: hidropoa
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    allowUiUpdates: false
+    options:
+      path: /etc/grafana/provisioning/dashboards/json

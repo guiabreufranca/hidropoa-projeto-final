@@ -1,0 +1,54 @@
+services:
+  prometheus:
+    image: prom/prometheus:v3.15.1
+    container_name: hidropoa-prometheus
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:9090:9090"
+
+    volumes:
+      - ./infrastructure/observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - hidropoa_prometheus_data:/prometheus
+
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=7d"
+      - "--storage.tsdb.retention.size=256MB"
+
+    mem_limit: 384m
+
+    networks:
+      - hidropoa
+
+
+  grafana:
+    image: grafana/grafana:12.4.15
+    container_name: hidropoa-grafana
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    env_file:
+      - ./infrastructure/observability/grafana/grafana-admin.env
+
+    environment:
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_METRICS_ENABLED: "true"
+
+    volumes:
+      - ./infrastructure/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - hidropoa_grafana_data:/var/lib/grafana
+
+    mem_limit: 384m
+
+    networks:
+      - hidropoa
+
+volumes:
+  hidropoa_prometheus_data:
+  hidropoa_grafana_data:

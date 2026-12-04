@@ -1,0 +1,38 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+  external_labels:
+    project: hidropoa
+    environment: production
+    instance: ec2-principal
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - localhost:9090
+        labels:
+          service: prometheus
+          component: observability
+
+  - job_name: hidropoa-api
+    metrics_path: /metrics
+    scrape_interval: 15s
+    static_configs:
+      - targets:
+          - api:8000
+        labels:
+          service: fastapi
+          component: backend
+          environment: production
+          node: principal
+          availability_zone: us-east-1a
+      - targets:
+          - 172.31.82.148:8000
+        labels:
+          service: fastapi
+          component: backend
+          environment: production
+          node: secundaria
+          availability_zone: us-east-1c

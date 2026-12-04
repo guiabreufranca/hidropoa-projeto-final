@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hidropoa-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hidropoa
+      POSTGRES_USER: hidropoa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Senha nao configurada}
+    volumes:
+      - hidropoa_pgdata:/var/lib/postgresql/data
+    networks:
+      - hidropoa
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hidropoa -d hidropoa"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  hidropoa_pgdata:

@@ -12,7 +12,7 @@ Projeto final de Arquiteturas de Computação em Nuvem. O HidroSul reúne previs
 |---|---|
 | 0. Responsabilidades | [Matriz RACI](documentacao/05-matriz-raci.pdf) |
 | 1. Arquitetura | [Desenho editável](arquitetura/hidropoa.drawio) · [Arquitetura e fluxos](documentacao/02-arquitetura-e-fluxos.pdf) · [Requisitos](documentacao/01-cenario-e-requisitos.pdf) |
-| 2. Aplicação | [Frontend Angular](aplicacao/frontend) · [API FastAPI](aplicacao/api) · [Microsserviços e mensageria](documentacao/03-microsservicos-e-mensageria.pdf) |
+| 2. Aplicação | [Frontend implantado](implantacao/hidrosul-frontend) · [API implantada](implantacao/hidrosul-api) · [Coletor](implantacao/infrastructure/collector) · [Lambda](implantacao/infrastructure/lambda) · [Microsserviços e mensageria](documentacao/03-microsservicos-e-mensageria.pdf) |
 | 3. Infraestrutura como código | A configuração Terraform da implantação está pendente de inclusão. |
 | 4. Logs ou eventos da aplicação | Pendente de inclusão de um registro de execução do coletor ou da Lambda. [Validação complementar do ALB](evidencias/alb.md) |
 | 5. Dashboard real | [Grafana • Alta Disponibilidade](evidencias/grafana-ha.png) |
@@ -38,6 +38,8 @@ O painel combina indicadores das APIs coletados pelo Prometheus com a contagem d
 git clone --recurse-submodules https://github.com/guiabreufranca/hidropoa-projeto-final.git
 ```
 
-Os submódulos apontam para revisões específicas dos repositórios de origem da equipe. A comparação com a versão implantada e a inclusão do Compose, do coletor AWS, do código da Lambda e dos arquivos Terraform dependem do material da implantação.
+A pasta [implantacao](implantacao) contém os 84 arquivos selecionados na EC2 em 4 de dezembro de 2026, incluindo os quatro arquivos Compose, o esquema SQL, as regras do coletor e o provisionamento do Grafana e do Prometheus. O favicon e o diretório de assets foram complementados a partir da revisão do frontend indicada no submódulo. Os submódulos em `aplicacao` preservam as revisões de origem.
+
+Os serviços recebem as credenciais de arquivos locais como `.env` e `grafana-admin.env`. O Compose do coletor referencia a imagem `hidropoa-rebuild-api`, gerada pelo Compose da aplicação com o nome de projeto `hidropoa-rebuild`.
 
 [Documentação completa em PDF](documentacao/HidroSul-documentacao-completa.pdf)

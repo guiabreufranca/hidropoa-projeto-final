@@ -1,0 +1,28 @@
+services:
+  api:
+    env_file:
+      - .env
+    build:
+      context: ./hidrosul-api
+    container_name: hidropoa-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - hidropoa
+
+  frontend:
+    build:
+      context: ./hidrosul-frontend
+    container_name: hidropoa-frontend
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+    networks:
+      - hidropoa
+
+networks:
+  hidropoa:
+    driver: bridge

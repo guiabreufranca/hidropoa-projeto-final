@@ -1,0 +1,21 @@
+services:
+  collector:
+    image: hidropoa-rebuild-api
+    container_name: hidropoa-collector
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./infrastructure/collector:/opt/collector:ro
+    command:
+      - sh
+      - -c
+      - |
+        while true; do
+          python -u /opt/collector/collector_ha.py || echo "COLETA_FALHOU"
+          python -u /opt/collector/process_alert_transitions.py || echo "AVALIACAO_FALHOU"
+          python -u /opt/collector/publish_alert_outbox.py || echo "PUBLICACAO_FALHOU"
+          sleep 60
+        done
+    networks:
+      - hidropoa
