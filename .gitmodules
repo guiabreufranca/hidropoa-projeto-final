@@ -1,0 +1,6 @@
+[submodule "aplicacao/api"]
+	path = aplicacao/api
+	url = https://github.com/emiliodeoliveira/hidrosul-api.git
+[submodule "aplicacao/frontend"]
+	path = aplicacao/frontend
+	url = https://github.com/emiliodeoliveira/hidrosul-frontend.git
