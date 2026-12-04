@@ -14,7 +14,7 @@ Projeto final de Arquiteturas de Computação em Nuvem. O HidroSul reúne previs
 | 1. Arquitetura | [Desenho editável](arquitetura/hidropoa.drawio) · [Arquitetura e fluxos](documentacao/02-arquitetura-e-fluxos.pdf) · [Requisitos](documentacao/01-cenario-e-requisitos.pdf) |
 | 2. Aplicação | [Frontend implantado](implantacao/hidrosul-frontend) · [API implantada](implantacao/hidrosul-api) · [Coletor](implantacao/infrastructure/collector) · [Lambda](implantacao/infrastructure/lambda) · [Microsserviços e mensageria](documentacao/03-microsservicos-e-mensageria.pdf) |
 | 3. Infraestrutura como código | A configuração Terraform da implantação está pendente de inclusão. |
-| 4. Logs ou eventos da aplicação | Pendente de inclusão de um registro de execução do coletor ou da Lambda. [Validação complementar do ALB](evidencias/alb.md) |
+| 4. Logs ou eventos da aplicação | [Log de execução do coletor](evidencias/coletor.md) · [Validação complementar do ALB](evidencias/alb.md) |
 | 5. Dashboard real | [Grafana • Alta Disponibilidade](evidencias/grafana-ha.png) |
 | 6. Apresentação e demo | [Slides em PDF](apresentacao/HidroSul.pdf) · [Roteiro](documentacao/06-roteiro-apresentacao.pdf) |
 
